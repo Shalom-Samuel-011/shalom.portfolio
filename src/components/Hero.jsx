@@ -58,9 +58,10 @@ export default function Hero() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="text-base sm:text-lg md:text-xl text-cream/75 max-w-3xl mb-10 leading-relaxed"
             >
-                I’m a Full-Stack Web Developer specializing in clean React
-                architectures, fast Tailwind interfaces, and robust Node.js
-                backend services.
+                I’m a Full-Stack Web Developer based in Delhi at Netaji Subhas
+                University of Technology (NSUT). I build scalable applications
+                with React, Next.js, TypeScript, Node.js, Express, MongoDB,
+                Tailwind CSS, and Framer Motion.
             </motion.p>
 
             <motion.div
