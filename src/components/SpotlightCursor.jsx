@@ -8,7 +8,7 @@ export default function SpotlightCursor() {
     const smoothY = useSpring(cursorY, { stiffness: 320, damping: 28, mass: 0.35 });
 
     useEffect(() => {
-        if (window.matchMedia("(pointer: coarse)").matches) return;
+        if (window.matchMedia("(pointer: coarse)").matches) return undefined;
 
         const handlePointerMove = (event) => {
             cursorX.set(event.clientX);
@@ -24,17 +24,10 @@ export default function SpotlightCursor() {
     }
 
     return (
-        <>
-            <motion.div
-                aria-hidden="true"
-                style={{ x: smoothX, y: smoothY }}
-                className="fixed left-0 top-0 z-[60] h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cream/25 pointer-events-none"
-            />
-            <motion.div
-                aria-hidden="true"
-                style={{ x: cursorX, y: cursorY }}
-                className="fixed left-0 top-0 z-[61] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-terracotta pointer-events-none"
-            />
-        </>
+        <motion.div
+            aria-hidden="true"
+            style={{ x: smoothX, y: smoothY }}
+            className="pointer-events-none fixed left-0 top-0 z-[5] h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-terracotta"
+        />
     );
 }
