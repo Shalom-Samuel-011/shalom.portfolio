@@ -1,9 +1,15 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { CircleCheck, Code2, GitBranch, ExternalLink } from "lucide-react";
 
 export default function ProjectCard({ project }) {
     const [showCardMessage, setShowCardMessage] = useState(false);
+    const rotateXValue = useMotionValue(0);
+    const rotateYValue = useMotionValue(0);
+    const rotateX = useSpring(rotateXValue, { stiffness: 180, damping: 22 });
+    const rotateY = useSpring(rotateYValue, { stiffness: 180, damping: 22 });
+    const glareX = useTransform(rotateY, [-8, 8], ["25%", "75%"]);
+    const glareY = useTransform(rotateX, [-8, 8], ["25%", "75%"]);
     const isInteractiveCard = project.isCurrentSite || project.isInDevelopment;
     const cardMessage = project.isCurrentSite ? "You're here" : "In development";
 
@@ -24,8 +30,30 @@ export default function ProjectCard({ project }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.4 }}
-            className="group min-h-[360px] bg-brown/40 border border-brown/80 rounded-2xl p-8 flex flex-col justify-between hover:border-muted hover:bg-brown/70 transition-all relative overflow-hidden"
+            style={{ rotateX, rotateY, transformPerspective: 900 }}
+            onPointerMove={(event) => {
+                if (event.pointerType === "touch") return;
+                const bounds = event.currentTarget.getBoundingClientRect();
+                const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+                const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+                rotateYValue.set(x * 10);
+                rotateXValue.set(y * -10);
+            }}
+            onPointerLeave={() => {
+                rotateXValue.set(0);
+                rotateYValue.set(0);
+            }}
+            className="group min-h-[360px] bg-brown/40 border border-brown/80 rounded-2xl p-8 flex flex-col justify-between hover:border-muted hover:bg-brown/70 transition-colors relative overflow-hidden will-change-transform"
         >
+            <motion.div
+                aria-hidden="true"
+                style={{
+                    left: glareX,
+                    top: glareY,
+                    background: "radial-gradient(circle, rgba(254,215,165,.22), transparent 68%)",
+                }}
+                className="absolute z-20 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 blur-md transition-opacity"
+            />
             {isInteractiveCard ? (
                 <button
                     type="button"

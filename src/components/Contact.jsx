@@ -1,4 +1,5 @@
 import { Mail, Phone, GitBranch } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function Contact() {
     return (
@@ -16,13 +17,15 @@ export default function Contact() {
                 </p>
 
                 {/* Primary CTA Button */}
-                <a
+                <motion.a
                     href="mailto:shalomsamuel011@gmail.com"
+                    whileHover={{ y: -4, scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
                     className="inline-flex items-center gap-2 bg-terracotta hover:bg-[#ad7862] text-cream font-bold px-8 py-4 rounded-full transition-all shadow-lg shadow-ink/20 mb-8"
                 >
                     <Mail className="w-5 h-5" />
                     Get In Touch
-                </a>
+                </motion.a>
 
                 {/* Direct Contact Details */}
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-cream/90 font-medium">
@@ -37,11 +40,11 @@ export default function Contact() {
                     <span className="hidden sm:inline text-muted">•</span>
 
                     <a
-                        href="tel:+918595414879"
+                        href="tel:+918448336858"
                         className="flex items-center gap-2 hover:text-terracotta transition-colors"
                     >
                         <Phone className="w-4 h-4 text-terracotta" />
-                        +91 8595414879
+                        +91 8448336858
                     </a>
                 </div>
 
