@@ -8,6 +8,7 @@ export const SKILLS = [
     "MongoDB",
     "Mongoose",
     "Tailwind CSS",
+    "Framer Motion",
     "Redux",
     "Git",
 ];

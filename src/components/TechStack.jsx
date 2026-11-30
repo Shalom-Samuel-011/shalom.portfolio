@@ -16,6 +16,7 @@ export default function TechStack() {
                         key={skill}
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
+                        whileHover={{ y: -4, scale: 1.03 }}
                         transition={{ duration: 0.3, delay: index * 0.05 }}
                         viewport={{ once: true }}
                         className="bg-brown/80 border border-brown hover:border-cream/50 text-cream/90 font-medium text-sm px-5 py-2.5 rounded-xl transition-all hover:text-cream"
