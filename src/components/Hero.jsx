@@ -1,12 +1,35 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Sparkles, ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
+    const pointerX = useMotionValue(0);
+    const pointerY = useMotionValue(0);
+    const smoothX = useSpring(pointerX, { stiffness: 80, damping: 20 });
+    const smoothY = useSpring(pointerY, { stiffness: 80, damping: 20 });
+    const orbX = useTransform(smoothX, [-300, 300], [-18, 18]);
+    const orbY = useTransform(smoothY, [-300, 300], [-18, 18]);
+
+    function handlePointerMove(event) {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        pointerX.set(event.clientX - (bounds.left + bounds.width / 2));
+        pointerY.set(event.clientY - (bounds.top + bounds.height / 2));
+    }
+
     return (
         <section
             id="about"
-            className="py-20 sm:py-28 md:py-36 flex flex-col items-start w-full"
+            onPointerMove={handlePointerMove}
+            onPointerLeave={() => {
+                pointerX.set(0);
+                pointerY.set(0);
+            }}
+            className="relative py-20 sm:py-28 md:py-36 flex flex-col items-start w-full"
         >
+            <motion.div
+                aria-hidden="true"
+                style={{ x: orbX, y: orbY }}
+                className="absolute right-[-12%] top-16 h-72 w-72 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"
+            />
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -46,21 +69,25 @@ export default function Hero() {
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
             >
-                <a
+                <motion.a
                     href="#projects"
+                    whileHover={{ y: -4, scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
                     className="bg-terracotta text-cream font-bold px-7 py-3.5 rounded-full hover:bg-[#ad7862] transition-colors flex items-center justify-center gap-2 shadow-lg shadow-ink/20 text-center"
                 >
                     Explore Work <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <a
+                </motion.a>
+                <motion.a
                     href="/resume.pdf"
                     download="Shalom_Samuel_CV.pdf"
                     target="_blank"
                     rel="noreferrer"
+                    whileHover={{ y: -4, scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
                     className="border border-brown bg-brown/50 hover:bg-muted text-cream font-semibold px-7 py-3.5 rounded-full transition-colors text-center"
                 >
                     Download CV
-                </a>
+                </motion.a>
             </motion.div>
         </section>
     );
